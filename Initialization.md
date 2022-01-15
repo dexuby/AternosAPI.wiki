@@ -2,8 +2,8 @@ To initialize your client you simply have to create a new instance of the Aterno
 
 ```c#
 var aternosClient = new AternosClient("<YOUR ATERNOS TOKEN>");
-var success = await aternosClient.PrepareAsync();
-if (!success) {
+var response = await aternosClient.PrepareAsync();
+if (response.Failed()) {
   Console.WriteLine("Failed to fetch ajax token!");
   return;
 }
