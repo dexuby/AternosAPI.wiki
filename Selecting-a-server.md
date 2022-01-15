@@ -2,7 +2,9 @@ To auto select a server you can simply call the #UpdateServerIdAsync method, thi
 
 To manually get the server id you can call the #GetServerIdAsync method:
 ```c#
-var serverId = await aternosClient.GetServerIdAsync();
+var response = await aternosClient.GetServerIdAsync();
+if (response.Failed()) return;
+var serverId = response.GetValue();
 ```
 
 To manually select a server you have to call the #SelectServer method providing the server id:
@@ -12,8 +14,8 @@ aternosClient.SelectServer("<SERVER ID>");
 
 As mentioned before this process can be automated by just calling the #UpdateServerIdAsync method:
 ```c#
-var success = await aternosClient.UpdateServerIdAsync();
-if (!success) {
+var response = await aternosClient.UpdateServerIdAsync();
+if (response.Failed()) {
   Console.WriteLine("Failed to update sever id!");
   return;
 }
